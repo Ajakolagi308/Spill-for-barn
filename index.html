@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magiske Spillverden - Spill for Barn</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Velkomstskjerm -->
+    <div id="welcome-screen" class="screen">
+        <div class="welcome-container">
+            <div class="sparkles"></div>
+            <h1 class="rainbow-text">Velkommen til Magiske Spillverden!</h1>
+            <div class="unicorn-decoration">🦄✨🌈</div>
+            <div class="name-input-container">
+                <label for="player-name">Hva heter du?</label>
+                <input type="text" id="player-name" placeholder="Skriv navnet ditt her..." maxlength="20">
+                <button id="start-btn" class="magic-btn">
+                    <span>Start Eventyret!</span>
+                    <i class="fas fa-wand-magic-sparkles"></i>
+                </button>
+            </div>
+            <div class="floating-elements">
+                <span class="float-item">🦋</span>
+                <span class="float-item">⭐</span>
+                <span class="float-item">🌸</span>
+                <span class="float-item">💖</span>
+                <span class="float-item">🎀</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hovedmeny -->
+    <div id="main-menu" class="screen hidden">
+        <header class="main-header">
+            <div class="header-left">
+                <span class="player-greeting">Hei, <span id="display-name">Venn</span>! 👋</span>
+            </div>
+            <div class="header-center">
+                <h1>🦄 Magiske Spillverden 🦄</h1>
+            </div>
+            <div class="header-right">
+                <div class="stars-count">
+                    <i class="fas fa-star"></i>
+                    <span id="total-stars">0</span>
+                </div>
+                <button id="change-name-btn" class="icon-btn" title="Bytt navn">
+                    <i class="fas fa-user-pen"></i>
+                </button>
+                <button id="highscore-btn" class="icon-btn" title="Se toppliste">
+                    <i class="fas fa-trophy"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="categories-container">
+            <!-- ABC & Bokstaver -->
+            <div class="category-card" data-category="abc">
+                <div class="category-icon">🔤</div>
+                <h2>ABC & Bokstaver</h2>
+                <p>Lær alfabetet og stave ord!</p>
+                <div class="category-stars">
+                    <span class="earned-stars" data-category="abc">0</span>/30 ⭐
+                </div>
+                <button class="play-btn">Spill nå!</button>
+            </div>
+
+            <!-- Tall & Matte -->
+            <div class="category-card" data-category="math">
+                <div class="category-icon">🔢</div>
+                <h2>Tall & Matte</h2>
+                <p>Tell og regn med tall!</p>
+                <div class="category-stars">
+                    <span class="earned-stars" data-category="math">0</span>/30 ⭐
+                </div>
+                <button class="play-btn">Spill nå!</button>
+            </div>
+
+            <!-- Memory & Tålmodighet -->
+            <div class="category-card" data-category="memory">
+                <div class="category-icon">🧠</div>
+                <h2>Memory & Hukommelse</h2>
+                <p>Tren hjernen din!</p>
+                <div class="category-stars">
+                    <span class="earned-stars" data-category="memory">0</span>/30 ⭐
+                </div>
+                <button class="play-btn">Spill nå!</button>
+            </div>
+
+            <!-- Puslespill & Logikk -->
+            <div class="category-card" data-category="puzzle">
+                <div class="category-icon">🧩</div>
+                <h2>Puslespill & Logikk</h2>
+                <p>Løs morsomme gåter!</p>
+                <div class="category-stars">
+                    <span class="earned-stars" data-category="puzzle">0</span>/30 ⭐
+                </div>
+                <button class="play-btn">Spill nå!</button>
+            </div>
+
+            <!-- Action & Refleks -->
+            <div class="category-card" data-category="action">
+                <div class="category-icon">🎮</div>
+                <h2>Action & Refleks</h2>
+                <p>Vær rask og fang!</p>
+                <div class="category-stars">
+                    <span class="earned-stars" data-category="action">0</span>/30 ⭐
+                </div>
+                <button class="play-btn">Spill nå!</button>
+            </div>
+
+            <!-- Kreativt & Moro -->
+            <div class="category-card" data-category="creative">
+                <div class="category-icon">🎨</div>
+                <h2>Kreativt & Moro</h2>
+                <p>Tegn, fargelegg og skap!</p>
+                <div class="category-stars">
+                    <span class="earned-stars" data-category="creative">0</span>/30 ⭐
+                </div>
+                <button class="play-btn">Spill nå!</button>
+            </div>
+
+            <!-- Enhjørning & Prinsesse -->
+            <div class="category-card special" data-category="unicorn">
+                <div class="category-icon">🦄</div>
+                <h2>Enhjørning & Magi</h2>
+                <p>Magiske eventyr!</p>
+                <div class="category-stars">
+                    <span class="earned-stars" data-category="unicorn">0</span>/30 ⭐
+                </div>
+                <button class="play-btn">Spill nå!</button>
+            </div>
+
+            <!-- Bygg & Design -->
+            <div class="category-card special" data-category="building">
+                <div class="category-icon">🏰</div>
+                <h2>Bygg & Design</h2>
+                <p>Bygg hus og slott!</p>
+                <div class="category-stars">
+                    <span class="earned-stars" data-category="building">0</span>/30 ⭐
+                </div>
+                <button class="play-btn">Spill nå!</button>
+            </div>
+
+            <!-- Dukker & Omsorg -->
+            <div class="category-card special" data-category="dolls">
+                <div class="category-icon">👧</div>
+                <h2>Dukker & Omsorg</h2>
+                <p>Ta vare på dukker!</p>
+                <div class="category-stars">
+                    <span class="earned-stars" data-category="dolls">0</span>/30 ⭐
+                </div>
+                <button class="play-btn">Spill nå!</button>
+            </div>
+
+            <!-- Taktikk & Strategi -->
+            <div class="category-card" data-category="strategy">
+                <div class="category-icon">🎯</div>
+                <h2>Taktikk & Strategi</h2>
+                <p>Tenk smart og vinn!</p>
+                <div class="category-stars">
+                    <span class="earned-stars" data-category="strategy">0</span>/30 ⭐
+                </div>
+                <button class="play-btn">Spill nå!</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Spilliste for hver kategori -->
+    <div id="game-list" class="screen hidden">
+        <header class="game-header">
+            <button id="back-to-menu" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Tilbake
+            </button>
+            <h1 id="category-title">Spillkategori</h1>
+            <div class="header-right">
+                <div class="stars-count">
+                    <i class="fas fa-star"></i>
+                    <span id="category-stars">0</span>
+                </div>
+            </div>
+        </header>
+        <main id="games-grid" class="games-grid">
+            <!-- Spill legges til dynamisk -->
+        </main>
+    </div>
+
+    <!-- Spillskjerm -->
+    <div id="game-screen" class="screen hidden">
+        <header class="game-header">
+            <button id="back-to-list" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Tilbake
+            </button>
+            <h1 id="game-title">Spillnavn</h1>
+            <div class="game-info">
+                <span class="level-display">Nivå: <span id="current-level">1</span></span>
+                <span class="score-display">Poeng: <span id="current-score">0</span></span>
+            </div>
+        </header>
+        <main id="game-container" class="game-container">
+            <!-- Spill lastes her -->
+        </main>
+    </div>
+
+    <!-- Toppliste Modal -->
+    <div id="highscore-modal" class="modal hidden">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <h2>🏆 Toppliste 🏆</h2>
+            <div id="highscore-list"></div>
+        </div>
+    </div>
+
+    <!-- Seiersmelding -->
+    <div id="victory-modal" class="modal hidden">
+        <div class="modal-content victory">
+            <div class="confetti"></div>
+            <h2>🎉 Gratulerer! 🎉</h2>
+            <p id="victory-message">Du klarte det!</p>
+            <div class="stars-earned">
+                <span id="stars-earned">⭐⭐⭐</span>
+            </div>
+            <p>Poeng: <span id="final-score">0</span></p>
+            <div class="victory-buttons">
+                <button id="play-again-btn" class="magic-btn">Spill igjen</button>
+                <button id="next-level-btn" class="magic-btn">Neste nivå</button>
+                <button id="back-to-games-btn" class="magic-btn secondary">Velg annet spill</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lyd-kontroller -->
+    <div id="sound-controls">
+        <button id="music-toggle" class="sound-btn" title="Musikk av/på">
+            <i class="fas fa-music"></i>
+        </button>
+        <button id="sound-toggle" class="sound-btn" title="Lyd av/på">
+            <i class="fas fa-volume-high"></i>
+        </button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/sounds.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/games.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
